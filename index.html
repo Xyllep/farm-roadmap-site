@@ -13,7 +13,15 @@
     background:repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px); }
   body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:98;
     background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
-  .frame { max-width:1180px; margin:0 auto; padding:28px 20px 80px; }
+  canvas.bg { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.85; }
+  .frame { position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:28px 20px 80px; }
+  .hexfield { position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 12% 8%, rgba(255,59,48,.10), transparent 60%),
+      radial-gradient(700px 420px at 88% 92%, rgba(61,90,254,.10), transparent 60%),
+      radial-gradient(900px 500px at 50% 120%, rgba(255,179,0,.08), transparent 65%);
+    animation:drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { to { filter:hue-rotate(30deg); transform:translateY(-30px); } }
 
   header { text-align:center; margin-bottom:8px; }
   .tag { display:inline-block; border:1px solid var(--red); color:var(--red); padding:3px 14px; font-size:11px;
@@ -112,6 +120,8 @@
 </style>
 </head>
 <body>
+<canvas class="bg" id="net"></canvas>
+<div class="hexfield"></div>
 <div class="frame">
 
 <header>
@@ -260,6 +270,30 @@
 </div>
 
 <script>
+  // фон: сеть узлов (MAGI particle network)
+  (()=> {
+    const cv=document.getElementById('net'), ctx=cv.getContext('2d');
+    let W,H,pts=[];
+    const COLORS=['255,59,48','255,179,0','61,90,254','0,230,118'];
+    const N=()=>Math.min(90, Math.floor(W*H/22000));
+    function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight;
+      pts=Array.from({length:N()},()=>({ x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+        r:Math.random()*1.6+.6, c:COLORS[Math.random()*COLORS.length|0] })); }
+    resize(); addEventListener('resize',resize);
+    (function tick(){
+      ctx.clearRect(0,0,W,H);
+      for(const p of pts){ p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
+        ctx.fillStyle=`rgba(${p.c},.8)`; ctx.fill(); }
+      for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<130){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(${a.c},${(1-d/130)*.28})`; ctx.lineWidth=.7; ctx.stroke(); } }
+      requestAnimationFrame(tick);
+    })();
+  })();
   // счётчики HUD
   document.querySelectorAll('.num[data-count]').forEach(el=>{
     const t=+el.dataset.count, sfx=el.dataset.suffix||''; let c=0;
