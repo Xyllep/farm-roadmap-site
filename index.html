@@ -120,6 +120,31 @@
     animation:sheen 2.5s linear infinite; }
   @keyframes sheen { from { left:-40px; } to { left:100%; } }
 
+  /* --- карта потоков --- */
+  .mapsec { margin:30px 0 10px; }
+  .mapsec h3 { text-align:center; letter-spacing:.3em; color:#fff; font-size:14px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+  .card { border:1px solid #2e2e36; background:rgba(15,15,20,.78); padding:16px 16px 14px; position:relative;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .card.vis { opacity:1; transform:none; }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--c,var(--red)); }
+  .card h4 { color:var(--c,var(--red)); font-size:13px; letter-spacing:.12em; margin-bottom:8px; }
+  .card .meta { font-size:10px; color:#8f8f9a; letter-spacing:.1em; margin-bottom:8px; }
+  .card .meta b { color:var(--amber); }
+  .card ul { font-size:11.5px; line-height:1.7; }
+  .card li { color:#c9c9d2; }
+  .card li.st { color:var(--green); }
+  .card li.st::before { content:'✔ '; color:var(--green); }
+  .status { display:inline-block; margin-top:10px; font-size:10px; letter-spacing:.2em; padding:3px 10px;
+    border:1px solid var(--c,var(--red)); color:var(--c,var(--red)); }
+  .flow { display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap; margin:14px 0 30px;
+    font-size:11px; letter-spacing:.08em; color:#c9c9d2; }
+  .flow .step { border:1px solid #2e2e36; padding:7px 12px; background:rgba(20,20,26,.7);
+    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%); }
+  .flow .step.hot { border-color:var(--red); color:var(--red); animation:blink 2.2s steps(2) infinite; }
+  .flow .arr { color:var(--amber); }
+
   footer { text-align:center; color:#4a4a52; font-size:10px; letter-spacing:.2em; margin-top:40px; }
   footer b { color:var(--red); }
   @media(max-width:820px){
@@ -224,6 +249,98 @@
       <li>Халявный API-фонд под нейронки</li>
     </ul>
     <div class="kpi">KPI: ~450К ₽/МЕС ✦</div>
+  </div>
+</div>
+
+<!-- КАРТА ПОТОКОВ ДОХОДА -->
+<div class="mapsec">
+  <h3>◎ КАРТА ПОТОКОВ — ПОЛНЫЙ ПЛАН</h3>
+  <div class="flow">
+    <span class="step hot">ЗАКАЗ (группа/биржа)</span><span class="arr">▸</span>
+    <span class="step">СКРИПТ/ЖВБ-ПАРСЕР</span><span class="arr">▸</span>
+    <span class="step hot">gha-android РАН</span><span class="arr">▸</span>
+    <span class="step">ЭМУЛЯТОР ВЫПОЛНЯЕТ</span><span class="arr">▸</span>
+    <span class="step">СКРИН + ДАМП</span><span class="arr">▸</span>
+    <span class="step">SUBMIT</span><span class="arr">▸</span>
+    <span class="step" style="border-color:#00e676;color:#00e676">₽ ВЫПЛАТА</span>
+  </div>
+  <div class="grid">
+
+    <div class="card" style="--c:#ff3b30">
+      <h4>1. ОТЗЫВЫ Я.КАРТЫ — ЯДРО</h4>
+      <div class="meta">ЦЕНА: <b>100–150₽</b> → 400–700₽ (гарант.) · 1 отзыв/нед/акк</div>
+      <ul>
+        <li class="st">Эталон fff90d1: тотип v3, ручной сейв, гео</li>
+        <li class="st">Стратегия 1:1:1, прогрев 2–4★</li>
+        <li>Генератор текстов нейронкой (конкретика)</li>
+        <li>Парсер ЖВБ + групп заказов в TG</li>
+        <li>APK-лаунчер управления акками</li>
+      </ul>
+      <div class="status">В РАБОТЕ · PHASE 1</div>
+    </div>
+
+    <div class="card" style="--c:#00c853">
+      <h4>2. 2ГИС — КРОСС-ПОСТИНГ</h4>
+      <div class="meta">ЦЕНА: <b>10–30₽</b> · мягкая модерация · фон до ~85К₽/мес</div>
+      <ul>
+        <li>Скрипт отзыва в 2ГИС (механика из Я.Карт)</li>
+        <li>Один «визит» → двойная продажа (Я + 2ГИС)</li>
+        <li>Лестница прогрева акков через 2ГИС</li>
+        <li>Скупщики: t.me/Otzyvy2gis 150₽ с гарантией</li>
+      </ul>
+      <div class="status">ПЛАН · PHASE 2</div>
+    </div>
+
+    <div class="card" style="--c:#ffb300">
+      <h4>3. CPI — УСТАНОВКИ ПРИЛОЖЕНИЙ</h4>
+      <div class="meta">ЦЕНА: <b>20–80₽</b>/установка · эмулятор готов на ~90%</div>
+      <ul>
+        <li>Площадки: Socpublic / TaskPay / Zelenka.work / Appbonus</li>
+        <li>Установка → запуск 30–60 сек → скрин</li>
+        <li>Разные HWID/профили против антифрода</li>
+        <li>Тип-задания «поиск товара → корзину» (Ozon/WB)</li>
+      </ul>
+      <div class="status">ПЛАН · PHASE 2</div>
+    </div>
+
+    <div class="card" style="--c:#3d5afe">
+      <h4>4. СЕРФИНГ — РЕКЛАМА И САЙТЫ</h4>
+      <div class="meta">ЦЕНА: <b>0.02–0.5₽</b>/просмотр · ~30–100₽/сутки/акк · ФОН</div>
+      <ul>
+        <li>Площадки: Aviso / IPweb / IPgold / VipIP</li>
+        <li>Автосерфинг: эмулятор открывает по таймеру</li>
+        <li>Переходы «из поисковика» — наш гео-стек</li>
+        <li>Капчи — решаем существующим стеком</li>
+        <li>Работает ночью/в простое фермы</li>
+      </ul>
+      <div class="status">ФОН · PHASE 3</div>
+    </div>
+
+    <div class="card" style="--c:#00e676">
+      <h4>5. РЕГИСТРАЦИИ И АКТИВНОСТИ</h4>
+      <div class="meta">ЦЕНА: <b>15–50₽</b>/регистрация · temp-mail есть</div>
+      <ul>
+        <li>Платные регистрации на сервисах (SEOsprint, WMmail и др.)</li>
+        <li>TG/VK реакции, подписки, опросы</li>
+        <li>Наши ящики: temp.tf @high.edu.pl, emailnator</li>
+        <li>Полный автопилот, конвейерная простота</li>
+      </ul>
+      <div class="status">ПЛАН · PHASE 2–3</div>
+    </div>
+
+    <div class="card" style="--c:#ff6ec7">
+      <h4>6. ДОПЫ — СЕРВИСНЫЕ ПРОДУКТЫ</h4>
+      <div class="meta">ЦЕНА: <b>3–30К₽</b> за заказ · нейронка делает работу</div>
+      <ul>
+        <li>Упаковка карточек Я.Бизнес/2ГИС — 7.9–17К</li>
+        <li>SERM-абонементы (ответы на отзывы) — 2.5–7К/мес</li>
+        <li>Экспресс-аудиты карточек — 3–7К</li>
+        <li>Идея №3 «Чистка карточки» (снятие негатива) — 5–30К/отзыв</li>
+        <li>Лидоген: демо-сайт → 5000₽ (Коломна: 283 лида, 77🔥)</li>
+      </ul>
+      <div class="status">ГОРИЗОНТ · PHASE 3–4</div>
+    </div>
+
   </div>
 </div>
 
@@ -356,7 +473,7 @@
   });
   // появление фаз при скролле
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); }),{threshold:.15});
-  document.querySelectorAll('.phase').forEach(p=>io.observe(p));
+  document.querySelectorAll('.phase, .card').forEach(p=>io.observe(p));
 </script>
 </body>
 </html>
